@@ -1,0 +1,192 @@
+{
+  "bonus_1_day_orders_of_night_users": {
+    "night_buyers_count": 8968,
+    "non_night_assigned_count": 33032,
+    "active_day_only_count": 28612,
+    "post_launch_day_orders_night_vs_all_non_night": {
+      "n_a": 8968,
+      "n_b": 33032,
+      "mean_a": 3.4391,
+      "mean_b": 3.4373,
+      "diff": 0.0018,
+      "rel_pct": 0.05,
+      "ci95_diff": [
+        -0.0694,
+        0.0731
+      ],
+      "t_stat": 0.05,
+      "p_value": 0.9602103215200033
+    },
+    "pre_launch_day_orders_night_vs_all_non_night": {
+      "n_a": 8968,
+      "n_b": 33032,
+      "mean_a": 3.4539,
+      "mean_b": 3.3991,
+      "diff": 0.0548,
+      "rel_pct": 1.61,
+      "ci95_diff": [
+        -0.0162,
+        0.1258
+      ],
+      "t_stat": 1.513,
+      "p_value": 0.13015711183815407
+    },
+    "did_change_night_vs_all_non_night": {
+      "n_a": 8968,
+      "n_b": 33032,
+      "mean_a": -0.0148,
+      "mean_b": 0.0382,
+      "diff": -0.053,
+      "rel_pct": -138.85,
+      "ci95_diff": [
+        -0.1141,
+        0.0081
+      ],
+      "t_stat": -1.701,
+      "p_value": 0.08887594453800467
+    },
+    "post_launch_day_orders_night_vs_active_day_only": {
+      "n_a": 8968,
+      "n_b": 28612,
+      "mean_a": 3.4391,
+      "mean_b": 3.9683,
+      "diff": -0.5292,
+      "rel_pct": -13.34,
+      "ci95_diff": [
+        -0.601,
+        -0.4574
+      ],
+      "t_stat": -14.441,
+      "p_value": 2.846537700831952e-47
+    },
+    "pre_launch_day_orders_night_vs_active_day_only": {
+      "n_a": 8968,
+      "n_b": 28612,
+      "mean_a": 3.4539,
+      "mean_b": 3.7304,
+      "diff": -0.2764,
+      "rel_pct": -7.41,
+      "ci95_diff": [
+        -0.3488,
+        -0.204
+      ],
+      "t_stat": -7.48,
+      "p_value": 7.4415796750421e-14
+    },
+    "did_change_night_vs_active_day_only": {
+      "n_a": 8968,
+      "n_b": 28612,
+      "mean_a": -0.0148,
+      "mean_b": 0.2379,
+      "diff": -0.2528,
+      "rel_pct": -106.23,
+      "ci95_diff": [
+        -0.3153,
+        -0.1902
+      ],
+      "t_stat": -7.922,
+      "p_value": 2.3291257735265195e-15
+    },
+    "causal_experiment_day_spillover": {
+      "n_treat": 21098,
+      "n_control": 20902,
+      "mean_treat": 3.4539292823964356,
+      "sd_treat": 3.1074645512026446,
+      "se_treat": 0.021393682147806205,
+      "ci95_treat": [
+        3.4119984358900393,
+        3.495860128902832
+      ],
+      "mean_control": 3.421299397186872,
+      "sd_control": 3.0202262007088603,
+      "se_control": 0.020890341957794534,
+      "ci95_control": [
+        3.38035507932487,
+        3.4622437150488743
+      ],
+      "diff": 0.03262988520956345,
+      "se_diff": 0.029901438476350146,
+      "ci95_diff": [
+        -0.025975857290021456,
+        0.09123562770914835
+      ],
+      "t_stat": 1.0912480092010055,
+      "df": 41982.62407371967,
+      "p_value": 0.2751637679911359
+    }
+  },
+  "bonus_2_4w_night_forecast": {
+    "model": "OLS Linear Trend + Day-of-Week Seasonality (trained on 56 daily observations, 28 Sep\u201322 Nov 2026)",
+    "trend_orders_per_day": -1.053,
+    "dow_effects_vs_monday": {
+      "Tue": 14.3,
+      "Wed": 23.86,
+      "Thu": -4.09,
+      "Fri": 13.71,
+      "Sat": 9.27,
+      "Sun": 15.69
+    },
+    "residual_sigma_orders": 25.49,
+    "backtest_holdout": "Last 14 days (W15\u2013W16, trained on W9\u2013W14)",
+    "backtest_ols": {
+      "MAE": 23.6,
+      "RMSE": 26.7,
+      "MAPE_pct": 4.61
+    },
+    "backtest_naive_dow_mean": {
+      "MAE": 23.4,
+      "RMSE": 29.34,
+      "MAPE_pct": 4.76
+    },
+    "forecast_4w_total_orders": 13433.0,
+    "forecast_4w_avg_per_day": 479.7,
+    "weekly_fixed_night_cost": 257600.0,
+    "weekly_forecast": [
+      {
+        "week": "W17",
+        "date_range": "2026-11-23 to 2026-11-29",
+        "forecast_orders": 3436.0,
+        "ci95_low": 3287.0,
+        "ci95_high": 3584.0,
+        "implied_gross_gmv": 1632191.37,
+        "implied_cm_current_mix": -90251.12,
+        "implied_cm_25_fee": -44640.71
+      },
+      {
+        "week": "W18",
+        "date_range": "2026-11-30 to 2026-12-06",
+        "forecast_orders": 3384.0,
+        "ci95_low": 3234.0,
+        "ci95_high": 3534.0,
+        "implied_gross_gmv": 1607674.06,
+        "implied_cm_current_mix": -92764.88,
+        "implied_cm_25_fee": -47839.59
+      },
+      {
+        "week": "W19",
+        "date_range": "2026-12-07 to 2026-12-13",
+        "forecast_orders": 3332.0,
+        "ci95_low": 3180.0,
+        "ci95_high": 3485.0,
+        "implied_gross_gmv": 1583156.74,
+        "implied_cm_current_mix": -95278.65,
+        "implied_cm_25_fee": -51038.48
+      },
+      {
+        "week": "W20",
+        "date_range": "2026-12-14 to 2026-12-20",
+        "forecast_orders": 3281.0,
+        "ci95_low": 3125.0,
+        "ci95_high": 3436.0,
+        "implied_gross_gmv": 1558639.43,
+        "implied_cm_current_mix": -97792.41,
+        "implied_cm_25_fee": -54237.36
+      }
+    ],
+    "actual_weekly_avg_w9_w16": 3667.9,
+    "caveats": [
+      "Only 8 weeks (56 days) of history available; December holiday effects are unobserved.",
+      "Forecast assumes constant pricing mix; removing free delivery would likely shift demand."
+    ]
+  }
+}

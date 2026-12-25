@@ -1,0 +1,107 @@
+{
+  "raw_dir": "C:\\Users\\GAYATHRI\\Downloads\\Zippto_Night_Owl",
+  "clean_dir": "C:\\Users\\GAYATHRI\\Documents\\Zippto_Night_Owl\\data_clean",
+  "raw_hashes_verified_identical": true,
+  "raw_file_hashes": {
+    "cost_rider_by_hour.csv": {
+      "size_bytes": 208,
+      "sha256": "4f8ba6517b8b0ee5b9c973fd2251528237cc6de68f49ccd79a35f2b010ec9340"
+    },
+    "cost_sheet.json": {
+      "size_bytes": 324,
+      "sha256": "fc6edd8559a59e517c8d1db386a632f9e3e6b2519b9c3c671a541ebe90a920e7"
+    },
+    "customers.csv": {
+      "size_bytes": 1172579,
+      "sha256": "27f8a912c85715843d158ba13d9fd1bff4f69c5de262e88b216a5da3da02323a"
+    },
+    "experiment_assignment.csv": {
+      "size_bytes": 1260629,
+      "sha256": "93f293de82d980d78f0d2a9793a25604db3c3939819ba5575467c3433e50a721"
+    },
+    "orders.csv": {
+      "size_bytes": 36922116,
+      "sha256": "edc4f4fe34450a0651fdc2e34a60a2aca5d440c7de36e5461391f58b191b643a"
+    },
+    "questions.md": {
+      "size_bytes": 1811,
+      "sha256": "182127572eda790da460d73f006decd3d777f2bfa7633bf92853fa56c13bb916"
+    },
+    "README.md": {
+      "size_bytes": 810,
+      "sha256": "a26302af0458a483b89f3dcfd8d970adb097de0d5f43f3168236ec2bae2c2107"
+    },
+    "riders.csv": {
+      "size_bytes": 4094,
+      "sha256": "08f1467ad0ae74ebe0b993a83b5646badde1343a4dbf73bbf1af531f36f2bfa9"
+    },
+    "stores.csv": {
+      "size_bytes": 628,
+      "sha256": "1cb786716e2d85a68eefa7f1b2af90df827f821b33f6dbe6423703759534adfc"
+    }
+  },
+  "counts": {
+    "raw_orders_rows": 340249,
+    "unique_order_ids_raw": 336547,
+    "utc_rows_converted_raw": 102224,
+    "ist_rows_kept_raw": 238025,
+    "city_raw_rows_standardized": 102359,
+    "removed_duplicates_total": 3702,
+    "removed_duplicates_by_reason": {
+      "city_spelling": 1022,
+      "city_spelling+source_tz_diff": 772,
+      "exact_identical": 1133,
+      "source_tz_diff": 775
+    },
+    "removed_duplicates_by_status": {
+      "CANCELLED": 102,
+      "DELIVERED": 3477,
+      "REFUNDED": 123
+    },
+    "removed_duplicates_by_is_test": {
+      "False": 3685,
+      "True": 17
+    },
+    "removed_test_orders_unique": 900,
+    "removed_test_orders_by_status": {
+      "CANCELLED": 30,
+      "DELIVERED": 870
+    },
+    "orders_clean_rows": 316981,
+    "refunds_clean_rows": 10005,
+    "orders_cancelled_rows": 8661,
+    "experiment_assignment_clean_rows": 42000,
+    "experiment_groups": {
+      "control": 20902,
+      "free_delivery": 21098
+    },
+    "refunds_full_count": 66,
+    "refunds_partial_count": 9939,
+    "refund_timestamp_offsets_seconds": {
+      "21600": 10005
+    },
+    "city_mapping_applied": {
+      "'BLR' -> Bengaluru": 11501,
+      "'Bangalore' -> Bengaluru": 11578,
+      "'Bombay' -> Mumbai": 15687,
+      "'Gurgaon' -> Gurugram": 9228,
+      "'Hyd' -> Hyderabad": 9035,
+      "'bengaluru ' -> Bengaluru": 11624,
+      "'gurugram' -> Gurugram": 9088,
+      "'hyderabad ' -> Hyderabad": 9041,
+      "'mumbai' -> Mumbai": 15577
+    },
+    "reconciliation_check": true
+  },
+  "cleaning_decisions": [
+    "Standardized city spellings by stripping whitespace and mapping aliases/abbreviations to 4 canonical names before deduplication.",
+    "Converted legacy_pos timestamps (ending in 'Z') from UTC to IST (+05:30); kept app timestamps as IST; retained created_at_raw and city_raw.",
+    "Verified 0 conflicts across all 13 business fields on every duplicate order_id group before deduplicating strictly by order_id (tie-breaker: prefer source_system='app', then canonical city_raw).",
+    "Logged all removed duplicate rows (including duplicate test and duplicate refund rows) to data_clean/removed_duplicates.csv.",
+    "Excluded all unique test orders (is_test=True, T-prefix, C_TEST_QA, gmv=1.0) from analysis tables and archived them in reports/removed_test_orders.csv.",
+    "Kept cancelled orders separate in data_clean/orders_cancelled.csv.",
+    "Kept deduplicated refunds as separate negative rows in data_clean/refunds_clean.csv, linked via parent_order_id (stripping '-R'), inheriting parent IST timestamp, night/day flag, since-launch flag, and canonical city.",
+    "Preserved all 42,000 experiment assignments and original group labels unchanged in data_clean/experiment_assignment_clean.csv.",
+    "Kept empty promo_code values as blank string (NULL-equivalent) to represent orders with no promo applied."
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "total_checks": 18,
+  "passed": 18,
+  "failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "category": "Duplicates",
+      "check": "No duplicate order_ids in orders_clean.csv",
+      "status": "PASS",
+      "detail": "316,981 rows / 316,981 unique"
+    },
+    {
+      "category": "Duplicates",
+      "check": "No duplicate refund_order_ids in refunds_clean.csv",
+      "status": "PASS",
+      "detail": "10,005 rows / 10,005 unique"
+    },
+    {
+      "category": "Duplicates",
+      "check": "No duplicate order_ids in orders_cancelled.csv",
+      "status": "PASS",
+      "detail": "8,661 rows / 8,661 unique"
+    },
+    {
+      "category": "Duplicates",
+      "check": "No overlapping order_ids across clean, cancelled, refund, and test sets",
+      "status": "PASS",
+      "detail": "clean\u2229cancelled=0, clean\u2229refund=0, clean\u2229test=0"
+    },
+    {
+      "category": "Duplicates",
+      "check": "At most one refund row per parent_order_id",
+      "status": "PASS",
+      "detail": "0 parents with >1 refund row"
+    },
+    {
+      "category": "Refund Linkage",
+      "check": "All refunds match a DELIVERED non-test parent_order_id in orders_clean.csv",
+      "status": "PASS",
+      "detail": "orphans=0, bad_parent_status=0"
+    },
+    {
+      "category": "Timestamps",
+      "check": "All IST timestamps parse validly and match derived date/hour/night/launch flags",
+      "status": "PASS",
+      "detail": "bad_ts=0, bad_ref_ts=0, bad_night_flag=0, bad_launch_flag=0"
+    },
+    {
+      "category": "Timestamps",
+      "check": "All non-refund orders fall inside 16-week IST window (2026-08-03 to 2026-11-22)",
+      "status": "PASS",
+      "detail": "out_of_range=0"
+    },
+    {
+      "category": "Timestamps",
+      "check": "Zero real orders in 00:00-03:59 IST before launch or at non-night-enabled stores",
+      "status": "PASS",
+      "detail": "pre_launch_night=0, non_night_store_night=0"
+    },
+    {
+      "category": "Timestamps",
+      "check": "All refunds inherit exact parent IST timestamp/night/launch flags (verified +21600s offset)",
+      "status": "PASS",
+      "detail": "bad_ref_inherit=0, non_21600s_offset=0"
+    },
+    {
+      "category": "Cities",
+      "check": "Only 4 canonical cities with zero whitespace and 100% match across dims & parents",
+      "status": "PASS",
+      "detail": "invalid=0, dim_mismatch=0, refund_parent_mismatch=0"
+    },
+    {
+      "category": "Foreign Keys",
+      "check": "Zero invalid foreign keys across orders_clean, refunds_clean, and orders_cancelled",
+      "status": "PASS",
+      "detail": "cust=0, exp=0, store=0, rider=0, hour=0"
+    },
+    {
+      "category": "Experiment",
+      "check": "experiment_assignment_clean.csv preserves all 42,000 rows & original labels identically",
+      "status": "PASS",
+      "detail": "rows=42,000, groups={'control': 20902, 'free_delivery': 21098}"
+    },
+    {
+      "category": "Missing Values",
+      "check": "No unexpected missing values in orders_clean, refunds_clean, or orders_cancelled",
+      "status": "PASS",
+      "detail": "orders_clean_missing=0, bad_promo_disc_pair=0, cancelled_err=0, refund_err=0"
+    },
+    {
+      "category": "Refunds & Numerics",
+      "check": "All refund amounts negative, <= parent GMV, zero disc/fee, and exact parent field match",
+      "status": "PASS",
+      "detail": "bad_ref_amt=0, bad_ref_fields=0"
+    },
+    {
+      "category": "Refunds & Numerics",
+      "check": "All cleaned order numerics valid (gmv>0, 0<=discount<=gmv, valid fees/minutes) & zero test rows",
+      "status": "PASS",
+      "detail": "bad_num_oc=0, leaked_test_rows=0"
+    },
+    {
+      "category": "Reconciliation",
+      "check": "Exact row-count reconciliation equals raw orders.csv rows",
+      "status": "PASS",
+      "detail": "316,981 + 10,005 + 8,661 + 900 + 3,702 = 340,249 (raw=340,249)"
+    },
+    {
+      "category": "Original Integrity",
+      "check": "All 9 original files remain byte-for-byte untouched (SHA-256 verified)",
+      "status": "PASS",
+      "detail": "checked=9, mismatches=[]"
+    }
+  ]
+}

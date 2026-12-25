@@ -1,0 +1,4 @@
+cohort,users,pre_day_orders_per_user,post_day_orders_per_user,change_post_minus_pre
+Night Buyers (≥1 night order),8968,3.4539,3.4391,-0.0148
+Day-Only Active Buyers,28612,3.7304,3.9683,0.2379
+All Non-Night Assigned Users,33032,3.3991,3.4373,0.0382

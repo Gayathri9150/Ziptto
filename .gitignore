@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large raw/cleaned CSVs (compact Parquet lives in dashboard/data/ for live Streamlit Cloud)
+data_clean/*.csv
+reports/removed_test_orders.csv
+submission/
